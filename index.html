@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBL Student Dashboard | Alrowad International Schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Logos: fixed, transparent background -->
+<img class="logo logo-l" src="Images/logo.png" alt="School logo" onerror="this.classList.add('missing')">
+<img class="logo logo-r" src="Images/logo.png" alt="School logo" onerror="this.classList.add('missing')">
+
+<div class="app">
+ <!-- ===================== SIDEBAR ===================== -->
+ <nav class="nav" aria-label="Project steps">
+  <div class="brandzone">
+   <div class="phases" id="phases"><b>PBL</b><span class="done" title="Completed in Q1">✓ PHASE I</span><i>-</i><span class="on">PHASE II</span><i>-</i><span class="on">PHASE III</span></div>
+  </div>
+  <div class="navscroll">
+   <h6>PROJECT STEPS</h6>
+   <div class="navgrp" id="navgrp"></div>
+   <div class="palette" id="palette" hidden></div>
+  </div>
+  <div class="navfoot">
+   <button class="fbtn red" id="btnReport" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>Project Report</button>
+   <button class="fbtn" id="btnMy" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>My Project</button>
+  </div>
+ </nav>
+
+ <!-- ===================== CONTENT ===================== -->
+ <div class="content">
+  <header class="top">
+   <div class="tmark"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+   <div class="ttl"><h1 id="topTitle">Student Information</h1><p id="topSub">Step 1 of 7</p></div>
+   <div class="chips">
+    <span class="chip id"><em>SID</em><b id="tSid">—</b></span>
+    <span class="chip id"><em>NAME</em><b id="tName">—</b></span>
+    <span class="chip id"><em>GRADE</em><b id="tGrade">—</b></span>
+    <span class="chip conn" id="tConn"><i></i>Offline demo</span>
+   </div>
+  </header>
+
+  <main class="panel" id="panel">
+
+   <!-- 1. STUDENT INFO -->
+   <section class="sec" id="sec-info">
+    <div class="shead"><div class="k">STEP 1 OF 7</div><h2>Student Information</h2><p>Enter your details in English letters so they appear correctly on your report.</p></div>
+    <div class="alert" id="err-info"></div>
+    <div class="card">
+     <h4>Student details</h4><p class="hint">All fields are required.</p>
+     <div class="grid g4">
+      <div class="f"><label for="f_name">Student Name <em>*</em></label><input class="in" id="f_name" maxlength="60" placeholder="e.g. Omar Al-Harbi" autocomplete="off"></div>
+      <div class="f"><label for="f_sid">SID <em>*</em></label><input class="in" id="f_sid" maxlength="20" placeholder="Student ID" autocomplete="off"></div>
+      <div class="f"><label for="f_grade">Grade <em>*</em></label><select class="in" id="f_grade"></select></div>
+      <div class="f"><label for="f_section">Class / Section <em>*</em></label><select class="in" id="f_section"></select></div>
+     </div>
+    </div>
+    <div class="card guidebox" id="guideBox"></div>
+    <div class="navs"><span></span><button class="btn pri" type="button" data-save="info">Save &amp; Continue →</button></div>
+   </section>
+
+   <!-- 2. PROJECT SELECTION -->
+   <section class="sec" id="sec-select">
+    <div class="shead"><div class="k">STEP 2 OF 7</div><h2>Project Selection</h2><p>Choose your project and how you will work. This project covers <b>PBL Phase II and Phase III</b> (Phase I was completed in Q1).</p></div>
+    <div class="alert" id="err-select"></div>
+    <div class="card">
+     <h4>Choose your project</h4><p class="hint">The project list comes from your teacher's Google Sheet.</p>
+     <div class="row3">
+      <div class="f"><label for="s_project">Project <em>*</em></label><select class="in" id="s_project"></select></div>
+      <div class="f"><label for="s_type">Project Type <em>*</em></label><select class="in" id="s_type"></select></div>
+     </div>
+     <div id="projPreview" class="ppv"></div>
+    </div>
+    <div class="card"><h4>Project rubric</h4><p class="hint">This is how your project will be assessed.</p><div id="rubricSel"></div></div>
+    <div class="navs"><button class="btn gh" type="button" data-go="info">← Back</button><button class="btn pri" type="button" data-save="select">Save &amp; Continue →</button></div>
+   </section>
+
+   <!-- 3. PROJECT RUBRIC -->
+   <section class="sec" id="sec-rubric">
+    <div class="shead"><div class="k">STEP 3 OF 7</div><h2>Project Rubric</h2><p>Read each criterion carefully. Aim for the Excellent column in every row.</p></div>
+    <div class="alert" id="err-rubric"></div>
+    <div class="card"><div id="rubricFull"></div>
+     <label class="agree"><input type="checkbox" id="rubAck"><span><b>I have read the rubric</b> and I understand how my project will be assessed.</span></label>
+    </div>
+    <div class="navs"><button class="btn gh" type="button" data-go="select">← Back</button><button class="btn pri" type="button" data-save="rubric">Save &amp; Continue →</button></div>
+   </section>
+
+   <!-- 4. PROJECT PLANNING -->
+   <section class="sec" id="sec-plan">
+    <div class="shead"><div class="k">STEP 4 OF 7</div><h2>Project Planning</h2><p>Select the weeks of your project, then click (or click and drag) the days you will work on each step.</p></div>
+    <div class="alert" id="err-plan"></div>
+    <div class="card"><h4>1. Select your project weeks</h4><p class="hint">Choose one or more weeks, for example WEEK 15, 16 and 17.</p><div class="weekchips" id="weekChips"></div></div>
+    <div class="card"><h4>2. Gantt chart</h4><p class="hint">Each row is a project step. Click a day to select it, click again to clear it.</p><div class="gwrap" id="ganttWrap"></div></div>
+    <div class="navs"><button class="btn gh" type="button" data-go="rubric">← Back</button><button class="btn pri" type="button" data-save="plan">Save &amp; Continue →</button></div>
+   </section>
+
+   <!-- 5. PROJECT FLOWCHART -->
+   <section class="sec" id="sec-flow">
+    <div class="shead"><div class="k">STEP 5 OF 7</div><h2>Project Flowchart</h2><p>Drag the correct symbol from the left sidebar onto the canvas. The step text is added for you.</p></div>
+    <div class="alert" id="err-flow"></div>
+    <div class="card">
+     <div class="fchead"><div><div class="k">FLOWCHART CANVAS</div><h4 id="fcTitle">Project</h4><p class="hint" id="fcNext" style="margin:0"></p></div>
+      <div class="fcctl"><div class="fcprog"><b id="fcCount">0</b><span>/ 10 steps</span><div class="prog"><i id="fcBar"></i></div></div><button class="btn gh sm" id="fcUndo" type="button">↶ Undo</button><button class="btn gh sm" id="fcReset" type="button">Reset</button></div></div>
+     <div class="fcstage" id="fcStage"></div>
+    </div>
+    <div class="navs"><button class="btn gh" type="button" data-go="plan">← Back</button><button class="btn pri" type="button" data-save="flow">Save &amp; Continue →</button></div>
+   </section>
+
+   <!-- 6. DATA ANALYSIS -->
+   <section class="sec" id="sec-data">
+    <div class="shead"><div class="k">STEP 6 OF 7</div><h2>Data Analysis</h2><p>This is your project's data sheet. Correct every cell with a red background, then save.</p></div>
+    <div class="alert" id="err-data"></div>
+    <div id="dataBody"></div>
+    <div class="navs"><button class="btn gh" type="button" data-go="flow">← Back</button><button class="btn pri" type="button" data-save="data">Save &amp; Continue →</button></div>
+   </section>
+
+   <!-- 7. DASHBOARD DESIGNING -->
+   <section class="sec" id="sec-dash">
+    <div class="shead"><div class="k">STEP 7 OF 7</div><h2>Dashboard Designing</h2><p>Tick the charts you want. Your dashboard is built from your corrected data.</p></div>
+    <div class="alert" id="err-dash"></div>
+    <div class="dashgrid">
+     <div class="card chartlist"><h4>Chart list</h4><p class="hint">Select at least 3 charts.</p><div id="chartList"></div></div>
+     <div class="board" id="board"></div>
+    </div>
+    <div class="navs"><button class="btn gh" type="button" data-go="data">← Back</button><button class="btn pri" type="button" data-save="dash">Save &amp; Finish ✓</button></div>
+   </section>
+
+   <div class="credit">Design and Development: Lone Firdous | Faculty: Computer Studies, Higher Grades | Alrowad International Schools</div>
+  </main>
+ </div>
+</div>
+
+<!-- My Project modal -->
+<div class="modal" id="myModal" hidden role="dialog" aria-modal="true" aria-labelledby="myTitle">
+ <div class="mbox">
+  <div class="mhead"><span class="tb">MY PROJECT</span><h4 id="myTitle">Open your saved project</h4><p>Enter your grade and SID. Your dashboard loads from the Google Sheet.</p></div>
+  <div class="mbody">
+   <div class="f"><label for="m_grade">Grade</label><select class="in" id="m_grade"></select></div>
+   <div class="f"><label for="m_sid">SID</label><input class="in" id="m_sid" maxlength="20" placeholder="Student ID" autocomplete="off"></div>
+   <div class="mmsg" id="myMsg"></div>
+  </div>
+  <div class="mfoot"><button class="btn gh sm" id="myCancel" type="button">Cancel</button><button class="btn pri sm" id="myLoad" type="button">Load my project</button></div>
+ </div>
+</div>
+
+<!-- Certificate -->
+<div class="modal cmodal" id="certModal" hidden role="dialog" aria-modal="true" aria-label="Certificate of completion">
+ <div class="cwrap">
+  <div class="cert" id="certSheet"></div>
+  <div class="cbar"><button class="btn gh sm" id="certClose" type="button">Close</button><button class="btn pri sm" id="certPdf" type="button">⬇ Download Certificate (PDF)</button></div>
+ </div>
+</div>
+
+<!-- Red guiding hotspot -->
+<div id="hotspot" class="off" aria-hidden="true"><i></i><span class="hs-lbl"></span></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
